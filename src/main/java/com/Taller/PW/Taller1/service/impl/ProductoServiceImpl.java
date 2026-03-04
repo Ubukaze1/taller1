@@ -97,9 +97,9 @@ public class ProductoServiceImpl implements ProductoService {
         r.setId(a.getId());
         r.setName(a.getName());
         r.setDescription(a.getDescription());
-        r.setPrice(a.getPrice);
-        r.getStock(a.getStock)
-        r.setDueDate(a.getDueDate());
+        r.setPrice(a.getPrice());
+        r.setStock(a.getStock());
+        r.setDueDate(a.get);
         return r;
     }
 }
