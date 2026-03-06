@@ -20,11 +20,11 @@ public class ProductoServiceImpl implements ProductoService {
     }
     @Override
     public ProductoResponse create(CreateProductoRequest request) {
-        Producto a = new Activity();
-        a.setTitle(request.getTitle());
+        Producto a = new Producto();
+        a.setName(request.getName());
         a.setDescription(request.getDescription());
-        a.setStatus(request.getStatus());
-        a.setPriority(request.getPriority());
+        a.setPrice(request.getPrice());
+        a.setStock(request.getStock());
         a.setDueDate(request.getDueDate());
         Producto saved = repository.save(a);
         return toResponse(saved);
@@ -47,15 +47,6 @@ public class ProductoServiceImpl implements ProductoService {
                 .orElseThrow(() -> new ResourceNotFoundException("Producto " + id + " not found"));
         a.setName(request.getName());
         a.setDescription(request.getDescription());
-        if (request.getStatus() != null) {
-            a.setStatus(request.getStatus());
-            if (request.getStatus() != ProductoStatus.DONE) {
-                a.setCompletedAt(null);
-            }
-        }
-        if (request.getPriority() != null) {
-            a.setPriority(request.getPriority());
-        }
         a.setDueDate(request.getDueDate());
         return toResponse(repository.save(a));
     }
@@ -66,32 +57,6 @@ public class ProductoServiceImpl implements ProductoService {
         }
         repository.deleteById(id);
     }
-    @Override
-    public ProductoResponse markDone(Long id) {
-        Producto a = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Producto " + id + " not found"));
-        a.setStatus(ProductoStatus.DONE);
-        a.setCompletedAt(Instant.now());
-        return toResponse(repository.save(a));
-    }
-    @Override
-    public ProductoResponse changeStatus(Long id, String status) {
-        Producto a = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Producto " + id + " not found"));
-        ProductoStatus newStatus;
-        try {
-            newStatus = ProductoStatus.valueOf(status);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Invalid status: " + status);
-        }
-        a.setStatus(newStatus);
-        if (newStatus == ProductoStatus.DONE) {
-            if (a.getCompletedAt() == null) a.setCompletedAt(Instant.now());
-        } else {
-            a.setCompletedAt(null);
-        }
-        return toResponse(repository.save(a));
-    }
     private ProductoResponse toResponse(Producto a) {
         ProductoResponse r = new ProductoResponse();
         r.setId(a.getId());
@@ -99,7 +64,7 @@ public class ProductoServiceImpl implements ProductoService {
         r.setDescription(a.getDescription());
         r.setPrice(a.getPrice());
         r.setStock(a.getStock());
-        r.setDueDate(a.get);
+        r.setDueDate(a.getDueDate());
         return r;
     }
 }

@@ -2,6 +2,8 @@ package com.Taller.PW.Taller1.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -29,6 +31,8 @@ public class Producto {
     @Column(nullable = false)
     @NotNull
     private Integer stock;
+
+    private LocalDate dueDate;
 
     @Column(nullable = false, updatable = false)
     private Instant createdAt;

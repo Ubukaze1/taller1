@@ -16,7 +16,4 @@ public interface ProductoService {
 
     void delete(Long id);
 
-    ProductoResponse markDone(Long id);
-
-    ProductoResponse changeStatus(Long id, String status);
 }
